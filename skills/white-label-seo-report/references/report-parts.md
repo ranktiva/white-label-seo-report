@@ -2,12 +2,12 @@
 
 The page skeleton and the building blocks. Use the class names exactly: the stylesheet depends on them.
 
-**How to build it well.** The report is one HTML file. If you can run code, write a short throwaway program
-that reads the user's exports, calculates every figure, draws the charts with the recipes below and fills
-these parts. That is faster and more exact than typing figures by hand. Keep the program out of the files
-you hand over. If you cannot run code, build the report section by section and calculate each chart point.
+**How to build it well.** The report is one HTML file. Calculate every figure and every chart point from
+the user's exports, never by eye, and use your calculation tools for it if you have them. Build the report
+section by section with the recipes below. Hand over only the finished files, not your working files.
 
-Replace every `{{marker}}`. Escape `&`, `<` and `>` in client text. Set `lang`, and `dir="rtl"` for a
+Replace every marker in double braces. Write special characters in client text, such as the ampersand and
+angle brackets, so that they show correctly on a web page. Set `lang`, and `dir="rtl"` for a
 right-to-left language.
 
 ## Skeleton
@@ -101,7 +101,7 @@ round number just above the highest value. Colors come from the stylesheet varia
 On tables, last month's figure goes in its own column or a change label, never in brackets after the figure,
 because that breaks over two lines on a phone. Scale labels have at most five
 characters, so write 80k and not 80,000, and 1.5% and not 1.50%. When two trend charts stand side by side,
-draw the first in `var(--brand)` and the second in `var(--accent)`. Look at every chart once before handing
+draw the first in the brand color and the second in the accent color. Look at every chart once before handing
 over.
 
 **Trend line** (half width, `viewBox="0 0 480 262"`). Drawing area x 54 to 464, y 34 (top) to 230 (zero).
@@ -122,7 +122,7 @@ point (26 lower) when the line falls into it, otherwise 13 above.
 
 **Results by month** (full width, `class="chart cols"`, `viewBox="0 0 760 262"`). Drawing area x 54 to 744,
 same heights. Each month has a slot of 690 / N; the column is 64% of the slot, centered. The lower part is
-search in `var(--brand)`, the upper part is everything else in `color-mix(in srgb,var(--brand) 32%,#fff)`.
+search in the brand color, the upper part is everything else in the lighter tint that the legend below uses.
 Write every month name, because the
 columns are wide enough. The total stands 7 above the column. Put both parts of a column in `<g class="rise">`. Above the chart:
 
@@ -131,8 +131,8 @@ columns are wide enough. The total stands 7 above the column. Put both parts of 
 ```
 
 **Step chart** (`class="chart big-m"`, `viewBox="0 0 760 312"`, inside `<div class="tw">`). First column: last
-month. Last column: this month, both in `var(--brand)`. Between them the steps, gains first and losses after,
-each starting where the one before it ended: `var(--good)` up, `var(--bad)` down, with a dashed line joining
+month. Last column: this month, both in the brand color. Between them the steps, gains first and losses after,
+each starting where the one before it ended: the good color up, the bad color down, with a dashed line joining
 each column to the next. Base line y 266, highest point y 40. The scale starts at a round number well below
 the lowest step. Columns are 76% of a slot of 740 / N, starting at x 10. Values stand 9 above each column,
 names at y 286 and 303 on two lines. Under it: `<p class="small phone">Slide the chart sideways to see
@@ -153,8 +153,14 @@ is in the brand color and the others are `#aab4c3`:
 <svg viewBox="0 0 204 36" preserveAspectRatio="none" aria-hidden="true"><polyline fill="none" stroke="rgba(255,255,255,.9)" stroke-width="2" vector-effect="non-scaling-stroke" points="{{points}}"/></svg>
 ```
 
-**Status dial.** Only the needle changes. On track: `x2="229.3" y2="103.2"` and `--back:-149deg`. Keep an eye
-on it: `x2="150" y2="58"` and `--back:-90deg`. Needs action: `x2="70.7" y2="103.2"` and `--back:-31deg`.
+**Status dial.** Only the needle changes. The drawing below shows On track. For the other two, change the
+end point of the needle and the starting angle of its movement:
+
+| Status | End point, x2 and y2 | Starting angle |
+|---|---|---|
+| On track | 229.3 and 103.2 | -149deg |
+| Keep an eye on it | 150 and 58 | -90deg |
+| Needs action | 70.7 and 103.2 | -31deg |
 
 ```html
 <svg viewBox="0 0 300 172" role="img" aria-label="Status: on track"><path d="M40.0,150.0 A110,110 0 0 1 92.5,56.2" fill="none" stroke="#ef5a68" stroke-width="18"/>

@@ -1,6 +1,6 @@
 # Report stylesheet
 
-This is the complete design. **Copy the block into the report's `<style>` element with a copy command, not
+This is the complete design. **Copy the block into the report's `<style>` element unchanged, not
 by retyping it.** Then change only these values at the top:
 
 - `--brand`: the agency's main color.

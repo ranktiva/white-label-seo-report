@@ -22,16 +22,6 @@ Claude with web access, so it can open the pages on your work list. Exports are 
 
 The basic exports give 11 sections. Add exports from the SEO tool you already use, the client's Business Profile figures and the Search Console indexing report, and you get 15: links, competitors, local results and site health too, with more detail in the others.
 
-## Install
-
-In Claude, open Plugins, choose Add, then Add marketplace, and enter `ranktiva/white-label-seo-report`. Sync, then add White-Label SEO Report.
-
-In Claude Code:
-
-```
-/plugin install white-label-seo-report --marketplace ranktiva/white-label-seo-report
-```
-
 ## Try it
 
 - "Write the November SEO report for my client. The exports and my work list are attached."

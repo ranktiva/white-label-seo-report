@@ -1,7 +1,7 @@
 {
   "name": "white-label-seo-report",
   "displayName": "White-Label SEO Report by Ranktiva",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Turns Search Console and Google Analytics exports and your work list into a full monthly SEO report under your own brand: up to 15 designed sections with charts. Checks the listed work on the live site first, reports AI traffic separately, and prepares the client email and answers to likely client questions.",
   "author": {
     "name": "Ranktiva by Izzy Seri",

@@ -1,0 +1,14 @@
+{
+  "name": "ranktiva-report",
+  "description": "White-label monthly SEO reports for Claude, by Ranktiva.",
+  "owner": {
+    "name": "Ranktiva by Izzy Seri",
+    "email": "support@ranktiva.com"
+  },
+  "plugins": [
+    {
+      "name": "white-label-seo-report",
+      "source": "./"
+    }
+  ]
+}
